@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import WeddingMusic from './WeddingMusic'
 import useScrollDepth from './useScrollDepth'
 
-const weddingDate = new Date('2026-12-30T10:30:00+05:30')
+const weddingDate = new Date('2026-12-30T11:00:00+05:30')
 
 function Icon({ name, size = 20 }) {
   const shared = {
@@ -178,7 +178,7 @@ function App() {
     <>
       <WeddingMusic />
       {introVisible && (
-        <div className="opening-screen" role="status" aria-label="Welcome to Sarang and Harishma?s wedding">
+        <div className="opening-screen" role="status" aria-label="Welcome to Sarang and Harishma’s wedding">
           <div className="opening-halo" aria-hidden="true" />
           <div className="opening-monogram" aria-hidden="true">
             <span className="opening-letter opening-s">S</span>
@@ -209,7 +209,7 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-image" role="img" aria-label="A couple celebrating their wedding in the Tuscan countryside" />
+          <div className="hero-image" role="img" aria-label="Sarang and Harishma wedding celebration" />
           <div className="hero-shade" />
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-countdown">
@@ -219,8 +219,8 @@ function App() {
           <div className="hero-content">
             <span className="eyebrow hero-eyebrow">Together with our families</span>
             <h1>Sarang <span className="hero-amp">&amp;</span><br /><em>Harishma</em></h1>
-            <div className="hero-date">30 DECEMBER 2026 <span aria-hidden="true">·</span> KUTHUPARAMBA</div>
-            <p>We found our way to each other.<br />Now we’d love to celebrate with you.</p>
+            <div className="hero-date">30 DECEMBER 2026 <span aria-hidden="true">·</span> 11:00 – 11:45 AM <span aria-hidden="true">·</span> KUTHUPARAMBA</div>
+            <p>Soliciting your blessing and gracious presence with family<br />on the occasion of our wedding.</p>
             <a className="button button-light" href="#the-day">Explore the celebration <span aria-hidden="true"><Icon name="arrow-down" size={20} /></span></a>
           </div>
           <div className="hero-caption">
@@ -231,16 +231,17 @@ function App() {
         </section>
 
         <section className="intro section-pad" id="our-story">
-          <div className="section-kicker"><span className="kicker-line" /> THE BEST THINGS ARE BETTER TOGETHER</div>
+          <div className="section-kicker"><span className="kicker-line" /> WITH THE BLESSINGS OF OUR FAMILIES</div>
           <div className="intro-grid">
             <div className="intro-heading">
-              <span className="eyebrow">With full hearts</span>
+              <span className="eyebrow">Cordial invitation</span>
               <h2>We’re so glad<br />you’re <em>here.</em></h2>
             </div>
             <div className="intro-copy">
-              <p className="intro-lead">Somehow, all the little moments led us here.</p>
-              <p>From our first coffee to the countless ordinary days that became our favorite ones, we’ve built a life we love. We can’t imagine beginning this next chapter without the people who made us who we are.</p>
-              <p>So, save the date — we’re making a weekend of it, and we hope you’ll join us in Kuthuparamba.</p>
+              <p className="intro-lead">Sarang P. &amp; Harishma Das M.</p>
+              <p>S/o Mr. Sukumaran Mammali &amp; Mrs. Sheeja, ‘Madhurima’, Kunderipoyil, Mallannur (P.O.).</p>
+              <p>D/o Mr. Haridasan &amp; Mrs. Sreeja, ‘Kuyyalvelicham’, Kuniyil Paalam, Naravoor, Kuthuparamba.</p>
+              <p>We solicit your blessing and gracious presence with family on the occasion of the marriage reception and wedding.</p>
               <div className="signature">With love, <span>Sarang &amp; Harishma</span></div>
             </div>
           </div>
@@ -248,12 +249,12 @@ function App() {
         </section>
 
         <section className="date-band" aria-label="Wedding date">
-          <div className="date-band-image" role="img" aria-label="The rolling hills of Tuscany at golden hour" />
+          <div className="date-band-image" role="img" aria-label="Wedding date and countdown" />
           <div className="date-band-overlay" />
           <div className="date-band-content">
             <span className="eyebrow">The date is set</span>
             <h2>December <em>30</em>, 2026</h2>
-            <div className="date-rule"><span /> WEDNESDAY · 10:30 AM · KUTHUPARAMBA <span /></div>
+            <div className="date-rule"><span /> WEDNESDAY · MUHURTHAM 11:00 – 11:45 AM · KUTHUPARAMBA <span /></div>
             <Countdown />
           </div>
         </section>
@@ -262,44 +263,36 @@ function App() {
           <div className="details-intro">
             <span id="the-day" className="celebration-anchor" aria-hidden="true" />
             <div className="section-kicker"><span className="kicker-line" /> THE CELEBRATION</div>
-            <h2 id="celebration-heading">A day to<br /><em>remember.</em></h2>
-            <p>Good food, happy tears, and dancing under the stars. Here’s what to expect.</p>
+            <h2 id="celebration-heading">Two days to<br /><em>celebrate.</em></h2>
+            <p>Join us for the marriage reception on Tuesday and the wedding muhurtham on Wednesday.</p>
           </div>
           <div className="schedule">
             <article className="schedule-item">
-              <span className="schedule-time">9:30 <small>AM</small></span>
+              <span className="schedule-time">DEC 29 · 3:00 <small>PM ONWARDS</small></span>
               <div className="schedule-detail">
                 <span className="schedule-icon"><Icon name="heart" /></span>
-                <div><h3>Aperitivo</h3><p>Find a glass of something lovely and settle in among the olive trees.</p></div>
+                <div><h3>Marriage Reception</h3><p>Join us for the marriage reception on Tuesday, December 29, 2026, from 3:00 PM onwards.</p></div>
               </div>
-              <span className="schedule-location">THE GARDEN</span>
+              <span className="schedule-location">GROOM’S RESIDENCE ‘MADHURIMA’, KUNDERIPOYIL, MALLANNUR (P.O.)</span>
             </article>
             <article className="schedule-item schedule-item-featured">
-              <span className="schedule-time">10:30 <small>AM</small></span>
+              <span className="schedule-time">DEC 30 · 11:00 – 11:45 <small>AM</small></span>
               <div className="schedule-detail">
                 <span className="schedule-icon"><Icon name="heart" /></span>
-                <div><h3>The ceremony</h3><p>The moment we’ve been waiting for, surrounded by all our favorite people.</p></div>
+                <div><h3>Wedding Muhurtham</h3><p>The auspicious wedding ceremony on Wednesday, December 30, 2026, seeking your blessings and gracious presence.</p></div>
               </div>
-              <span className="schedule-location">CYPRESS GROVE</span>
-            </article>
-            <article className="schedule-item">
-              <span className="schedule-time">12:00 <small>PM</small></span>
-              <div className="schedule-detail">
-                <span className="schedule-icon"><Icon name="heart" /></span>
-                <div><h3>Dinner &amp; dancing</h3><p>A long Italian dinner, a few toasts, and a dance floor that stays open late.</p></div>
-              </div>
-              <span className="schedule-location">THE VILLA</span>
+              <span className="schedule-location">CITY AUDITORIUM, KUTHUPARAMBA</span>
             </article>
           </div>
         </section>
 
         <section className="travel" id="travel">
-          <div className="venue-map-frame"><iframe className="venue-map" title="City Auditorium, Kuthuparamba location" src="https://www.google.com/maps?q=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643&z=16&t=m&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><span className="venue-map-caption"><Icon name="pin" size={15} /> City Auditorium ? Kuthuparamba</span></div>
+          <div className="venue-map-frame"><iframe className="venue-map" title="City Auditorium, Kuthuparamba location" src="https://www.google.com/maps?q=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643&z=16&t=m&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><span className="venue-map-caption"><Icon name="pin" size={15} /> City Auditorium · Kuthuparamba</span></div>
           <div className="travel-content">
             <div className="section-kicker"><span className="kicker-line" /> THE VENUE</div>
             <h2>Find <em>the venue.</em></h2>
             <p className="travel-lead">City Auditorium, Kuthuparamba<br />Near Sub Treasury, Kuthuparamba<br />670643</p>
-            <p>Join us at City Auditorium near Sub Treasury in Kuthuparamba. Use the map to find the venue, or open directions to plan your journey.</p>
+            <p>Wedding on December 30 at City Auditorium, Kuthuparamba. Marriage reception on December 29 from 3:00 PM at Groom’s residence ‘Madhurima’, Kunderipoyil, Mallannur (P.O.) · Ph: 8075922981.</p>
             <a className="text-link" href="https://www.google.com/maps/dir/?api=1&destination=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643" target="_blank" rel="noreferrer">
               Directions <span aria-hidden="true"><Icon name="arrow-up-right" size={15} /></span>
             </a>
@@ -311,11 +304,11 @@ function App() {
           <div className="rsvp-content">
             <div className="section-kicker"><span className="kicker-line" /> YOU ARE WARMLY INVITED</div>
             <h2>Come share<br /><em>our happiness.</em></h2>
-            <p className="invitation-message">Together with our families, we invite you to celebrate our wedding. Your presence and blessings will make our day even more special.</p>
-            <p className="invitation-names">Sarang &amp; Harishma</p>
-            <p className="invitation-details">December 30, 2026 ? 10:30 AM<br />City Auditorium, Kuthuparamba</p>
+            <p className="invitation-message">Mr. Sukumaran Mammali &amp; Mrs. Sheeja solicit your blessing and gracious presence with family on the occasion of the wedding of their son.</p>
+            <p className="invitation-names">Sarang P. &amp; Harishma Das M.</p>
+            <p className="invitation-details">Wednesday, December 30, 2026 · Muhurtham: 11:00 AM – 11:45 AM<br />City Auditorium, Kuthuparamba<br />Reception: Tuesday, December 29, 2026 from 3:00 PM at ‘Madhurima’</p>
             <a className="button button-dark" href="#travel">View location <span aria-hidden="true"><Icon name="pin" size={18} /></span></a>
-            <p className="invitation-closing">We look forward to celebrating with you and your family.</p>
+            <p className="invitation-closing">Best compliments from Mrudhul, Family and Friends.</p>
           </div>
           <div className="rsvp-side-note">DECEMBER 30<br />TWO THOUSAND TWENTY-SIX</div>
         </section>
@@ -323,8 +316,8 @@ function App() {
 
       <footer className="site-footer">
         <a className="footer-mark" href="#home">S<span>&amp;</span>H</a>
-        <span className="footer-message">Made with love, for our favorite people.</span>
-        <span className="footer-date"><time dateTime="2026-12-30">12.30.26</time><span aria-hidden="true"><Icon name="sparkle" size={12} /></span><span className="footer-place">Kuthuparamba</span></span>
+        <span className="footer-message">Best compliments from Mrudhul, Family and Friends.</span>
+        <span className="footer-date"><time dateTime="2026-12-30">30.12.26</time><span aria-hidden="true"><Icon name="sparkle" size={12} /></span><span className="footer-place">Kuthuparamba</span></span>
       </footer>
     </>
   )
