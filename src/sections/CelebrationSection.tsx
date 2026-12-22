@@ -18,7 +18,7 @@ export default function CelebrationSection({
     >
       <span id="the-day" className="absolute -top-6 left-0 h-px w-px" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 sm:px-[7%] lg:grid-cols-[0.8fr_1.3fr] lg:gap-[8%]">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-5 sm:px-[7%] md:max-w-none md:px-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:px-16 xl:px-20">
         <div data-reveal className="lg:sticky lg:top-24 lg:self-start">
           <div className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.16em] text-[#8a897d] uppercase">
             <span className="h-px w-7 bg-[#a48869]" />

@@ -56,7 +56,7 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
       </div>
 
       {/* Main Hero Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 py-4 sm:px-[7%] sm:py-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 py-4 sm:px-[7%] sm:py-6 md:max-w-none md:px-10 lg:px-16 xl:px-20">
         <div className="max-w-[520px]">
           <span className="flex items-center gap-3 text-[8px] font-semibold tracking-[0.2em] text-[#e4d8c9] uppercase sm:text-[9px]">
             <span className="h-px w-7 bg-[#d2b488]" />
@@ -96,7 +96,7 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
       </div>
 
       {/* Bottom Caption & Scroll Hint */}
-      <div className="relative z-10 flex items-center justify-between px-5 pb-5 text-[8px] tracking-[0.12em] text-white/80 uppercase sm:px-[7%] sm:pb-7 sm:text-[9px]">
+      <div className="relative z-10 flex items-center justify-between px-5 pb-5 text-[8px] tracking-[0.12em] text-white/80 uppercase sm:px-[7%] sm:pb-7 sm:text-[9px] md:px-10 lg:px-16 xl:px-20">
         <div className="flex items-center gap-3 sm:gap-4">
           <span>City Auditorium</span>
           <span className="text-[#c9a77c]" aria-hidden="true">

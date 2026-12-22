@@ -21,7 +21,7 @@ export default function Header() {
 
       {/* Main Editorial Navbar */}
       <header className="border-b border-[#dcd8cc]/80 bg-[#f8f6f1]/88 backdrop-blur-md shadow-[0_6px_24px_rgba(30,48,41,0.05)]">
-        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-[7%]">
+        <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-[7%] md:max-w-none md:px-10 lg:px-16 xl:px-20">
           {/* Brand Monogram + Subtle Subtitle */}
           <a
             href="#home"

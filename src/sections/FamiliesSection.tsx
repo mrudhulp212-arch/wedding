@@ -6,7 +6,7 @@ export default function FamiliesSection() {
       id="our-story"
       className="relative overflow-hidden bg-[#f8f6f1]/78 py-20 backdrop-blur-[2px] sm:py-28"
     >
-      <div className="mx-auto max-w-[1120px] px-[7%]">
+      <div className="mx-auto max-w-[1120px] px-[7%] md:max-w-none md:px-10 lg:px-16 xl:px-20">
         <div
           data-reveal
           className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.16em] text-[#8a897d] uppercase"
@@ -15,7 +15,7 @@ export default function FamiliesSection() {
           With the blessings of our families
         </div>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-[10%]">
+        <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-[10%] lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 xl:gap-24">
           <div data-reveal>
             <span className="block text-[10px] font-semibold tracking-[0.19em] text-[#a18a6e] uppercase">
               Cordial invitation

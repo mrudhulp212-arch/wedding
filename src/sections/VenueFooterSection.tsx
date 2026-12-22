@@ -41,12 +41,12 @@ export default function VenueFooterSection() {
       <section id="travel" className="bg-[#f8f6f1]/82 pt-4 pb-16 backdrop-blur-[2px] sm:pb-24">
         <div
           data-reveal
-          className="mx-auto grid w-[92%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] sm:w-[90%] lg:grid-cols-[1.15fr_1fr]"
+          className="mx-auto grid w-[92%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] sm:w-[90%] lg:w-[calc(100%-8rem)] lg:max-w-none lg:grid-cols-[1.25fr_1fr] xl:w-[calc(100%-10rem)]"
         >
           <div className="m-2 flex flex-col overflow-hidden rounded-lg border border-[#e1ded5] bg-[#f3f1eb] sm:m-3">
             <iframe
               key={selectedVenue}
-              className="h-[240px] w-full flex-1 border-0 sm:h-[340px]"
+              className="h-[240px] w-full flex-1 border-0 sm:h-[340px] lg:h-[420px]"
               title={
                 isReception
                   ? 'Groom’s Residence Madhurima location'
@@ -177,7 +177,7 @@ export default function VenueFooterSection() {
           <Icon name="sparkle" size="1em" />
         </div>
 
-        <div data-reveal className="relative z-10 max-w-[490px]">
+        <div data-reveal className="relative z-10 max-w-[490px] md:max-w-[680px]">
           <div className="flex items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.15em] text-[#8a897d] uppercase">
             <span className="h-px w-7 bg-[#a48869]" />
             You are warmly invited
@@ -267,7 +267,7 @@ export default function VenueFooterSection() {
         </div>
       </section>
 
-      <footer className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-[#64715d] bg-[#455344] px-5 py-3.5 pr-16 text-[#e1e4d9] md:grid-cols-[auto_minmax(0,1fr)_auto] md:px-[7%] md:pr-[72px]">
+      <footer className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-[#64715d] bg-[#455344] px-5 py-3.5 pr-16 text-[#e1e4d9] md:grid-cols-[auto_minmax(0,1fr)_auto] md:px-10 md:pr-20 lg:px-16 lg:pr-24 xl:px-20">
         <a
           href="#home"
           className="font-serif text-2xl leading-none tracking-[-0.07em] text-[#f8f6f1]"

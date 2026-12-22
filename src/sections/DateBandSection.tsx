@@ -5,7 +5,7 @@ export default function DateBandSection() {
     <section
       id="the-date"
       aria-label="Wedding date"
-      className="relative mx-3 flex min-h-[380px] items-center justify-center overflow-hidden rounded-xl bg-[#27382e]/90 text-center text-white sm:mx-6 sm:min-h-[420px]"
+      className="relative mx-3 flex min-h-[380px] items-center justify-center overflow-hidden rounded-xl bg-[#27382e]/90 text-center text-white sm:mx-6 sm:min-h-[420px] lg:mx-0 lg:rounded-none"
     >
       <div
         role="img"
