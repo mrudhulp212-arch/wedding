@@ -62,10 +62,10 @@ export default function App() {
       {webglSupported && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[105svh] overflow-hidden bg-[#17271f]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[max(105svh,790px)] overflow-hidden bg-[#17271f]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-[58%_center] opacity-35 mix-blend-luminosity sm:bg-[center_45%]"
+            className="absolute inset-0 bg-cover bg-[58%_58%] opacity-38 mix-blend-luminosity"
             style={{ backgroundImage: "url('/wedding-hero.jpg')" }}
           />
           <div

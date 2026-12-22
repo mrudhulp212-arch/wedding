@@ -1,4 +1,4 @@
-import { Bloom, DepthOfField, EffectComposer, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer } from '@react-three/postprocessing'
 
 interface PostProcessingEffectsProps {
   enabled: boolean
@@ -11,17 +11,10 @@ export default function PostProcessingEffects({ enabled }: PostProcessingEffects
     <EffectComposer multisampling={0}>
       <Bloom
         mipmapBlur
-        luminanceThreshold={0.78}
-        luminanceSmoothing={0.35}
-        intensity={0.45}
+        luminanceThreshold={0.85}
+        luminanceSmoothing={0.3}
+        intensity={0.38}
       />
-      <DepthOfField
-        focusDistance={0.015}
-        focalLength={0.04}
-        bokehScale={1.5}
-        height={360}
-      />
-      <Vignette eskil={false} offset={0.22} darkness={0.42} />
     </EffectComposer>
   )
 }

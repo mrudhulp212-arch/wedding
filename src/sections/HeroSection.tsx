@@ -42,8 +42,8 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
         />
       )}
 
-      {/* Top Spacer so Hero content sits gracefully below navbar and clear of 3D rings */}
-      <div className="h-4 sm:h-8" aria-hidden="true" />
+      {/* Top Spacer: reserves an unobstructed upper stage for the 3D rings on mobile */}
+      <div className="min-h-[200px] flex-1 sm:min-h-0 sm:flex-none sm:h-8" aria-hidden="true" />
 
       {/* Main Hero Editorial Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 py-4 sm:px-[7%] sm:py-6 md:max-w-none md:px-10 lg:px-16 xl:px-20">

@@ -270,10 +270,10 @@ export default function SacredRingsSculpture({
     }
   })
 
-  const sculptureScale = isMobile ? 0.58 : 0.84
+  const sculptureScale = isMobile ? 0.62 : 0.88
   const sculpturePos: [number, number, number] = isMobile
-    ? [0.22, 0.42, -0.35]
-    : [1.08, -0.02, 0]
+    ? [0.0, 1.15, -0.2]
+    : [1.65, 0.04, 0]
 
   const ringGroup = (
     <group ref={rootRef} position={sculpturePos} scale={sculptureScale}>

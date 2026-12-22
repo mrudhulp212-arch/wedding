@@ -45,6 +45,10 @@ export default function WeddingCanvas({
       dpr={[1, 2]}
       camera={{ position: [0.0, 0.16, isMobile ? 7.0 : 5.45], fov: 40, near: 0.1, far: 45 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0)
+        gl.setClearAlpha(0)
+      }}
       frameloop={reducedMotion ? 'demand' : 'always'}
       style={{ pointerEvents: 'none' }}
     >

@@ -28,28 +28,28 @@ export default function CameraRig({
     return [
       {
         at: 0.0,
-        position: new THREE.Vector3(0.0, 0.16, 5.45 + zOffset),
-        target: new THREE.Vector3(isMobile ? 0.15 : 0.45, 0.02, 0),
+        position: new THREE.Vector3(0.0, 0.16, 5.6 + zOffset),
+        target: new THREE.Vector3(isMobile ? 0.0 : 0.05, isMobile ? 0.15 : 0.02, 0),
       },
       {
         at: 0.25,
-        position: new THREE.Vector3(-1.85, 0.42, 4.75 + zOffset),
-        target: new THREE.Vector3(0.35, 0.05, 0),
+        position: new THREE.Vector3(-1.45, 0.42, 4.9 + zOffset),
+        target: new THREE.Vector3(isMobile ? 0.0 : 0.45, 0.05, 0),
       },
       {
         at: 0.5,
-        position: new THREE.Vector3(0.15, 2.0, 4.45 + zOffset),
-        target: new THREE.Vector3(0.35, 0.05, 0),
+        position: new THREE.Vector3(0.25, 1.95, 4.65 + zOffset),
+        target: new THREE.Vector3(isMobile ? 0.0 : 0.55, 0.05, 0),
       },
       {
         at: 0.75,
-        position: new THREE.Vector3(2.25, -0.3, 4.95 + zOffset),
-        target: new THREE.Vector3(0.4, 0.0, 0),
+        position: new THREE.Vector3(2.25, -0.28, 5.05 + zOffset),
+        target: new THREE.Vector3(isMobile ? 0.0 : 0.55, 0.0, 0),
       },
       {
         at: 1.0,
         position: new THREE.Vector3(0.2, 0.35, 6.2 + zOffset),
-        target: new THREE.Vector3(0.35, -0.05, 0),
+        target: new THREE.Vector3(isMobile ? 0.0 : 0.45, -0.05, 0),
       },
     ]
   }, [isMobile])
@@ -57,7 +57,7 @@ export default function CameraRig({
   const desiredPos = useMemo(() => new THREE.Vector3(), [])
   const desiredTarget = useMemo(() => new THREE.Vector3(), [])
   const currentTarget = useMemo(
-    () => new THREE.Vector3(isMobile ? 0.15 : 0.45, 0.02, 0),
+    () => new THREE.Vector3(isMobile ? 0.0 : 0.05, isMobile ? 0.15 : 0.02, 0),
     [isMobile],
   )
 
