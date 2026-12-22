@@ -1,0 +1,192 @@
+import { Icon } from '../components/Icons'
+import { COUPLE, VENUE } from '../data/wedding'
+
+function downloadCalendarInvite(): void {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Sarang & Harishma Wedding//EN',
+    'BEGIN:VEVENT',
+    'UID:sarang-harishma-wedding-2026@kuthuparamba',
+    'DTSTAMP:20261201T000000Z',
+    'DTSTART;TZID=Asia/Kolkata:20261230T110000',
+    'DTEND;TZID=Asia/Kolkata:20261230T114500',
+    'SUMMARY:Wedding Muhurtham — Sarang P. & Harishma Das M.',
+    'DESCRIPTION:Soliciting your blessing and gracious presence. Reception on Dec 29 from 3:00 PM at Madhurima, Kunderipoyil, Mallannur (P.O.). Ph: 8075922981.',
+    'LOCATION:City Auditorium, Near Sub Treasury, Kuthuparamba, Kerala 670643',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n')
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'sarang-harishma-wedding.ics'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+}
+
+export default function VenueFooterSection() {
+  return (
+    <>
+      <section id="travel" className="bg-[#f8f6f1]/92 pt-4 pb-16 backdrop-blur-[2px] sm:pb-24">
+        <div
+          data-reveal
+          className="mx-auto grid w-[90%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] lg:grid-cols-[1.15fr_1fr]"
+        >
+          <div className="m-2.5 flex flex-col overflow-hidden rounded-lg border border-[#e1ded5] bg-[#f3f1eb] sm:m-3">
+            <iframe
+              className="h-[270px] w-full flex-1 border-0 sm:h-[340px]"
+              title="City Auditorium, Kuthuparamba location"
+              src={VENUE.mapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <span className="flex items-center gap-2 bg-[#f1f2eb] px-4 py-3 text-[11px] text-[#485847]">
+              <Icon name="pin" size={15} />
+              {VENUE.name}
+            </span>
+          </div>
+
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-9 sm:py-10">
+            <div className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.15em] text-[#8a897d] uppercase">
+              <span className="h-px w-7 bg-[#a48869]" />
+              The venue
+            </div>
+
+            <h2 className="mt-4 font-serif text-[34px] font-normal leading-[1.12] text-[#30382e] sm:text-[42px]">
+              Find <em className="italic text-[#7e896f]">the venue.</em>
+            </h2>
+
+            <p className="mt-4 font-serif text-lg leading-[1.7] text-[#485847]">
+              {VENUE.name}
+              <br />
+              {VENUE.landmark}
+              <br />
+              {VENUE.pin}
+            </p>
+
+            <p className="mt-3 text-[13px] leading-[1.85] text-[#6f7268]">
+              Wedding on December 30 (Muhurtham: 11:00 AM – 11:45 AM). {VENUE.receptionNote} Ph:{' '}
+              {VENUE.phone}.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={VENUE.directionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-3.5 rounded-full border border-[#485847] bg-[#485847] px-5 py-2.5 text-xs font-medium text-[#fffefa] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#354533]"
+              >
+                Directions
+                <span className="text-[#e6ddca]">
+                  <Icon name="arrow-up-right" size={14} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="rsvp"
+        className="relative flex items-center justify-center overflow-hidden border-t border-[#d9d7cd] bg-[#f8f6f1]/94 px-[7%] py-20 text-center backdrop-blur-[2px] sm:py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[22%] left-[-4%] text-[160px] leading-none text-[#848e75]/12 sm:left-[9%] sm:text-[260px]"
+        >
+          <Icon name="sparkle" size="1em" />
+        </div>
+
+        <div data-reveal className="relative z-10 max-w-[490px]">
+          <div className="flex items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.15em] text-[#8a897d] uppercase">
+            <span className="h-px w-7 bg-[#a48869]" />
+            You are warmly invited
+          </div>
+
+          <h2 className="mt-5 font-serif text-[clamp(40px,5vw,60px)] font-normal leading-[1.08] tracking-[-0.045em] text-[#30382e]">
+            Come share
+            <br />
+            <em className="italic text-[#7e896f]">our happiness.</em>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-[400px] text-sm leading-[1.9] text-[#77796e]">
+            Mr. Sukumaran Mammali &amp; Mrs. Sheeja solicit your blessing and gracious presence with
+            family on the occasion of the wedding of their son.
+          </p>
+
+          <p className="mt-4 font-serif text-[27px] text-[#485847]">
+            {COUPLE.groomFull} &amp; {COUPLE.brideFull}
+          </p>
+
+          <p className="mt-3 text-[13px] leading-[1.9] text-[#4f544c]">
+            Wednesday, December 30, 2026 · Muhurtham: 11:00 AM – 11:45 AM
+            <br />
+            {VENUE.name}
+            <br />
+            Reception: Tuesday, December 29, 2026 from 3:00 PM at ‘Madhurima’
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={downloadCalendarInvite}
+              className="inline-flex min-h-[46px] cursor-pointer items-center gap-3.5 rounded-full bg-[#485847] px-6 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#374536]"
+            >
+              Add to Calendar
+              <span className="text-[#dac3a4]">
+                <Icon name="calendar" size={16} />
+              </span>
+            </button>
+
+            <a
+              href={VENUE.directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-3.5 rounded-full border border-[#485847]/35 bg-[#eeece4] px-6 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847]"
+            >
+              Get Directions
+              <span className="text-[#9c7959]">
+                <Icon name="pin" size={16} />
+              </span>
+            </a>
+          </div>
+
+          <p className="mt-6 font-serif text-sm italic text-[#77796e]">{COUPLE.compliments}</p>
+        </div>
+
+        <div className="absolute right-[7%] bottom-7 hidden text-right text-[8px] leading-[1.9] tracking-[0.17em] text-[#aaa99e] uppercase sm:block">
+          December 30
+          <br />
+          Two Thousand Twenty-Six
+        </div>
+      </section>
+
+      <footer className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-t border-[#64715d] bg-[#455344] px-5 py-3.5 pr-16 text-[#e1e4d9] md:grid-cols-[auto_minmax(0,1fr)_auto] md:px-[7%] md:pr-[72px]">
+        <a
+          href="#home"
+          className="font-serif text-2xl leading-none tracking-[-0.07em] text-[#f8f6f1]"
+        >
+          S<span className="px-0.5 text-[0.78em] italic text-[#d7b67d]">&amp;</span>H
+        </a>
+
+        <span className="col-span-2 text-center text-[10px] leading-snug text-[#cbd0c3] md:col-span-1 md:text-[11px] md:text-[#e1e4d9]">
+          {COUPLE.compliments}
+        </span>
+
+        <span className="col-start-2 row-start-1 flex items-center justify-end gap-2 text-[9px] tracking-[0.06em] md:col-start-3 md:text-[10px]">
+          <time dateTime="2026-12-30">30.12.26</time>
+          <span className="text-[#d7b67d]" aria-hidden="true">
+            <Icon name="sparkle" size={12} />
+          </span>
+          <span className="uppercase">Kuthuparamba</span>
+        </span>
+      </footer>
+    </>
+  )
+}
