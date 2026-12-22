@@ -9,6 +9,7 @@ export interface WeddingEvent {
   subtitle: string
   description: string
   location: string
+  directionsUrl?: string
   featured?: boolean
 }
 

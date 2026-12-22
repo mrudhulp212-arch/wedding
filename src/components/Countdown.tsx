@@ -35,7 +35,7 @@ export default function Countdown({ compact = false }: CountdownProps) {
 
   return (
     <div
-      className={`flex justify-center ${compact ? 'gap-0' : 'gap-0'}`}
+      className="mx-auto flex w-full max-w-[340px] justify-center sm:max-w-none"
       aria-label="Time until the wedding"
     >
       {units.map(([label, value], index) => (
@@ -43,8 +43,8 @@ export default function Countdown({ compact = false }: CountdownProps) {
           key={label}
           className={`flex flex-col items-center ${
             compact
-              ? 'w-14 px-2 sm:w-20 sm:px-3.5'
-              : 'min-w-[68px] px-3 sm:min-w-[98px] sm:px-6'
+              ? 'w-1/4 min-w-[54px] px-1.5 sm:w-20 sm:px-3.5'
+              : 'w-1/4 px-1.5 sm:w-auto sm:min-w-[98px] sm:px-6'
           } ${
             index < units.length - 1 ? 'border-r border-[#ead8bc]/25' : ''
           }`}

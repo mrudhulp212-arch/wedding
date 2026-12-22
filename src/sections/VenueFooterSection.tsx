@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import { Icon } from '../components/Icons'
 import { COUPLE, VENUE } from '../data/wedding'
+
+type VenueTab = 'wedding' | 'reception'
 
 function downloadCalendarInvite(): void {
   const ics = [
@@ -30,62 +33,133 @@ function downloadCalendarInvite(): void {
 }
 
 export default function VenueFooterSection() {
+  const [selectedVenue, setSelectedVenue] = useState<VenueTab>('reception')
+  const isReception = selectedVenue === 'reception'
+
   return (
     <>
       <section id="travel" className="bg-[#f8f6f1]/82 pt-4 pb-16 backdrop-blur-[2px] sm:pb-24">
         <div
           data-reveal
-          className="mx-auto grid w-[90%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] lg:grid-cols-[1.15fr_1fr]"
+          className="mx-auto grid w-[92%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] sm:w-[90%] lg:grid-cols-[1.15fr_1fr]"
         >
-          <div className="m-2.5 flex flex-col overflow-hidden rounded-lg border border-[#e1ded5] bg-[#f3f1eb] sm:m-3">
+          <div className="m-2 flex flex-col overflow-hidden rounded-lg border border-[#e1ded5] bg-[#f3f1eb] sm:m-3">
             <iframe
-              className="h-[270px] w-full flex-1 border-0 sm:h-[340px]"
-              title="City Auditorium, Kuthuparamba location"
-              src={VENUE.mapEmbedUrl}
+              key={selectedVenue}
+              className="h-[240px] w-full flex-1 border-0 sm:h-[340px]"
+              title={
+                isReception
+                  ? 'Groom’s Residence Madhurima location'
+                  : 'City Auditorium, Kuthuparamba location'
+              }
+              src={isReception ? VENUE.receptionMapEmbedUrl : VENUE.mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
-            <span className="flex items-center gap-2 bg-[#f1f2eb] px-4 py-3 text-[11px] text-[#485847]">
-              <Icon name="pin" size={15} />
-              {VENUE.name}
+            <span className="flex items-start gap-2 bg-[#f1f2eb] px-3.5 py-2.5 text-[11px] leading-snug text-[#485847] sm:items-center sm:px-4 sm:py-3">
+              <Icon name="pin" size={14} className="mt-0.5 shrink-0 sm:mt-0" />
+              <span>
+                {isReception
+                  ? `${VENUE.receptionName} · ${VENUE.receptionAddress}`
+                  : VENUE.name}
+              </span>
             </span>
           </div>
 
-          <div className="flex flex-col justify-center px-6 py-7 sm:px-9 sm:py-10">
+          <div className="flex flex-col justify-center px-4 py-6 sm:px-9 sm:py-10">
             <div className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.15em] text-[#8a897d] uppercase">
               <span className="h-px w-7 bg-[#a48869]" />
-              The venue
+              The venues
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Select event venue"
+              className="mt-4 grid w-full grid-cols-2 gap-1.5 rounded-full border border-[#d6d3c7] bg-[#f8f6f1] p-1 sm:inline-flex sm:w-fit"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isReception}
+                onClick={() => setSelectedVenue('reception')}
+                className={`cursor-pointer rounded-full px-3 py-2 text-center text-[11px] font-medium transition sm:px-3.5 sm:py-1.5 ${
+                  isReception
+                    ? 'bg-[#485847] text-[#fffefa] shadow-xs'
+                    : 'text-[#5c6156] hover:text-[#30382e]'
+                }`}
+              >
+                Dec 29 · Reception
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isReception}
+                onClick={() => setSelectedVenue('wedding')}
+                className={`cursor-pointer rounded-full px-3 py-2 text-center text-[11px] font-medium transition sm:px-3.5 sm:py-1.5 ${
+                  !isReception
+                    ? 'bg-[#485847] text-[#fffefa] shadow-xs'
+                    : 'text-[#5c6156] hover:text-[#30382e]'
+                }`}
+              >
+                Dec 30 · Wedding
+              </button>
             </div>
 
             <h2 className="mt-4 font-serif text-[34px] font-normal leading-[1.12] text-[#30382e] sm:text-[42px]">
               Find <em className="italic text-[#7e896f]">the venue.</em>
             </h2>
 
-            <p className="mt-4 font-serif text-lg leading-[1.7] text-[#485847]">
-              {VENUE.name}
-              <br />
-              {VENUE.landmark}
-              <br />
-              {VENUE.pin}
-            </p>
+            {isReception ? (
+              <>
+                <p className="mt-4 font-serif text-lg leading-[1.7] text-[#485847]">
+                  {VENUE.receptionName}
+                  <br />
+                  {VENUE.receptionAddress}
+                  <br />
+                  Ph: {VENUE.phone}
+                </p>
 
-            <p className="mt-3 text-[13px] leading-[1.85] text-[#6f7268]">
-              Wedding on December 30 (Muhurtham: 11:00 AM – 11:45 AM). {VENUE.receptionNote} Ph:{' '}
-              {VENUE.phone}.
-            </p>
+                <p className="mt-3 text-[13px] leading-[1.85] text-[#6f7268]">
+                  Join us for the marriage reception on {VENUE.receptionTime}. Use the map or
+                  open directions to reach ‘Madhurima’.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-4 font-serif text-lg leading-[1.7] text-[#485847]">
+                  {VENUE.name}
+                  <br />
+                  {VENUE.landmark}
+                  <br />
+                  {VENUE.pin}
+                </p>
+
+                <p className="mt-3 text-[13px] leading-[1.85] text-[#6f7268]">
+                  Wedding ceremony on Wednesday, December 30, 2026 (Muhurtham: 11:00 AM – 11:45
+                  AM). Ph: {VENUE.phone}.
+                </p>
+              </>
+            )}
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href={VENUE.directionsUrl}
+                href={isReception ? VENUE.receptionDirectionsUrl : VENUE.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-3.5 rounded-full border border-[#485847] bg-[#485847] px-5 py-2.5 text-xs font-medium text-[#fffefa] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#354533]"
+                className="group/dir inline-flex w-full min-h-[44px] items-center justify-between gap-3 rounded-full border border-[#485847] bg-[#485847] py-1.5 pr-4 pl-1.5 text-xs font-medium text-[#fffefa] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#354533] sm:w-auto sm:justify-center"
               >
-                Directions
-                <span className="text-[#e6ddca]">
-                  <Icon name="arrow-up-right" size={14} />
+                <span className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ead8bc]/18 text-[#ead3a7]">
+                    <Icon name="pin" size={14} />
+                  </span>
+                  <span>{isReception ? 'Reception Directions' : 'Wedding Directions'}</span>
                 </span>
+                <Icon
+                  name="arrow-up-right"
+                  size={14}
+                  className="text-[#ead3a7] transition-transform duration-200 group-hover/dir:translate-x-0.5 group-hover/dir:-translate-y-0.5"
+                />
               </a>
             </div>
           </div>
@@ -132,11 +206,11 @@ export default function VenueFooterSection() {
             Reception: Tuesday, December 29, 2026 from 3:00 PM at ‘Madhurima’
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <button
               type="button"
               onClick={downloadCalendarInvite}
-              className="inline-flex min-h-[46px] cursor-pointer items-center gap-3.5 rounded-full bg-[#485847] px-6 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#374536]"
+              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-3 rounded-full bg-[#485847] px-6 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#374536]"
             >
               Add to Calendar
               <span className="text-[#dac3a4]">
@@ -145,15 +219,41 @@ export default function VenueFooterSection() {
             </button>
 
             <a
+              href={VENUE.receptionDirectionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group/rmap inline-flex min-h-[46px] items-center justify-between gap-2.5 rounded-full border border-[#485847]/30 bg-[#eeece4] py-1.5 pr-4 pl-1.5 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847] sm:justify-center"
+            >
+              <span className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#485847]/10 text-[#9c7959]">
+                  <Icon name="pin" size={14} />
+                </span>
+                <span>Reception Map</span>
+              </span>
+              <Icon
+                name="arrow-up-right"
+                size={13}
+                className="text-[#9c7959] transition-transform duration-200 group-hover/rmap:translate-x-0.5 group-hover/rmap:-translate-y-0.5"
+              />
+            </a>
+
+            <a
               href={VENUE.directionsUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-3.5 rounded-full border border-[#485847]/35 bg-[#eeece4] px-6 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847]"
+              className="group/wmap inline-flex min-h-[46px] items-center justify-between gap-2.5 rounded-full border border-[#485847]/30 bg-[#eeece4] py-1.5 pr-4 pl-1.5 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847] sm:justify-center"
             >
-              Get Directions
-              <span className="text-[#9c7959]">
-                <Icon name="pin" size={16} />
+              <span className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#485847]/10 text-[#9c7959]">
+                  <Icon name="pin" size={14} />
+                </span>
+                <span>Wedding Map</span>
               </span>
+              <Icon
+                name="arrow-up-right"
+                size={13}
+                className="text-[#9c7959] transition-transform duration-200 group-hover/wmap:translate-x-0.5 group-hover/wmap:-translate-y-0.5"
+              />
             </a>
           </div>
 

@@ -57,7 +57,7 @@ function TiltEventCard({ event, reducedMotion, onHoverEvent }: TiltCardProps) {
               })`,
             }
       }
-      className={`group relative overflow-hidden rounded-xl border p-6 transition-all duration-300 ease-out sm:p-7 ${
+      className={`group relative overflow-hidden rounded-xl border p-5 transition-all duration-300 ease-out sm:p-7 ${
         event.featured
           ? 'border-[#d7b67d]/50 bg-[#485847]/95 text-[#f8f6f1] shadow-[0_14px_34px_rgba(23,39,31,0.22)]'
           : 'border-[#485847]/80 bg-[#3c4b3b]/92 text-[#f8f6f1] shadow-[0_10px_28px_rgba(23,39,31,0.16)]'
@@ -90,25 +90,49 @@ function TiltEventCard({ event, reducedMotion, onHoverEvent }: TiltCardProps) {
         )}
       </div>
 
-      <div className="relative mt-4 flex items-start gap-3.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#f8f6f1]/20 bg-[#f8f6f1]/10 text-[#ead8bc]">
-          <Icon name={iconMap[event.id]} size={16} />
+      <div className="relative mt-4 flex items-start gap-3 sm:gap-3.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#f8f6f1]/20 bg-[#f8f6f1]/10 text-[#ead8bc] sm:h-9 sm:w-9">
+          <Icon name={iconMap[event.id]} size={15} />
         </span>
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-[10px] font-medium tracking-[0.15em] text-[#d7b67d] uppercase">
             {event.subtitle}
           </p>
-          <h3 className="mt-1 font-serif text-2xl font-normal text-[#f8f6f1] sm:text-[27px]">
+          <h3 className="mt-1 font-serif text-[22px] font-normal text-[#f8f6f1] sm:text-[27px]">
             {event.title}
           </h3>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-[#e1e4d9]">
+          <p className="mt-2 text-[13px] leading-relaxed text-[#e1e4d9]">
             {event.description}
           </p>
         </div>
       </div>
 
-      <div className="relative mt-5 border-t border-[#f8f6f1]/15 pt-3.5 pl-12 text-[10px] tracking-[0.13em] text-[#ead8bc] uppercase">
-        {event.location}
+      <div className="relative mt-5 flex flex-col gap-3 border-t border-[#f8f6f1]/15 pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:pl-[50px]">
+        <div className="flex items-start gap-2 text-[10px] leading-relaxed tracking-[0.12em] text-[#ead8bc] uppercase">
+          <Icon name="pin" size={13} className="mt-0.5 shrink-0 text-[#d7b67d]" />
+          <span className="min-w-0">{event.location}</span>
+        </div>
+
+        {event.directionsUrl && (
+          <a
+            href={event.directionsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group/map inline-flex w-full shrink-0 items-center justify-between gap-2.5 rounded-full border border-[#d7b67d]/50 bg-[#f8f6f1]/10 py-1.5 pr-3 pl-1.5 text-[10px] font-semibold tracking-[0.12em] text-[#f8f6f1] uppercase backdrop-blur-xs transition-all duration-200 hover:border-[#ead3a7] hover:bg-[#ead3a7] hover:text-[#233228] sm:w-auto sm:justify-center"
+          >
+            <span className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#d7b67d]/25 text-[#ead3a7] transition-colors group-hover/map:bg-[#30382e]/12 group-hover/map:text-[#233228]">
+                <Icon name="pin" size={12} />
+              </span>
+              <span>Open Map</span>
+            </span>
+            <Icon
+              name="arrow-up-right"
+              size={12}
+              className="text-[#ead3a7] transition-transform duration-200 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5 group-hover/map:text-[#233228]"
+            />
+          </a>
+        )}
       </div>
     </article>
   )
@@ -120,16 +144,16 @@ export default function ShowcaseCards({
   onHoverEvent,
 }: ShowcaseCardsProps) {
   return (
-    <div className="relative grid gap-4 pl-5 sm:gap-5 sm:pl-7">
+    <div className="relative grid gap-4 pl-4 sm:gap-5 sm:pl-7">
       <div
         aria-hidden="true"
-        className="absolute top-6 bottom-6 left-1.5 w-px bg-[#c7cbbb]"
+        className="absolute top-6 bottom-6 left-1 w-px bg-[#c7cbbb] sm:left-1.5"
       />
       {events.map((event) => (
         <div key={event.id} className="relative">
           <span
             aria-hidden="true"
-            className="absolute top-8 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-[#f8f6f1] bg-[#a17d53] ring-1 ring-[#c9b59a] sm:-left-[29px]"
+            className="absolute top-7 -left-[17px] h-2.5 w-2.5 rounded-full border-2 border-[#f8f6f1] bg-[#a17d53] ring-1 ring-[#c9b59a] sm:top-8 sm:-left-[29px]"
           />
           <TiltEventCard
             event={event}

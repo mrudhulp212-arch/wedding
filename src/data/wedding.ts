@@ -30,6 +30,26 @@ export const FAMILIES: FamilyDetail[] = [
   },
 ]
 
+export const VENUE = {
+  name: 'City Auditorium, Kuthuparamba',
+  landmark: 'Near Sub Treasury, Kuthuparamba',
+  pin: '670643',
+  phone: '8075922981',
+  receptionName: 'Groom’s Residence ‘Madhurima’',
+  receptionAddress: 'Kunderipoyil, Mallannur (P.O.)',
+  receptionTime: 'Tuesday, December 29, 2026 · From 3:00 PM onwards',
+  receptionNote:
+    'Marriage reception on December 29 from 3:00 PM at Groom’s residence ‘Madhurima’, Kunderipoyil, Mallannur (P.O.).',
+  receptionMapEmbedUrl:
+    'https://www.google.com/maps?q=11.8783936,75.6352164&z=17&t=m&output=embed',
+  receptionDirectionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=11.8783936,75.6352164',
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643&z=16&t=m&output=embed',
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643',
+} as const
+
 export const EVENTS: WeddingEvent[] = [
   {
     id: 'reception',
@@ -41,6 +61,7 @@ export const EVENTS: WeddingEvent[] = [
     description:
       'Join us for the marriage reception on Tuesday, December 29, 2026, from 3:00 PM onwards as both families gather in celebration.',
     location: 'Groom’s Residence ‘Madhurima’, Kunderipoyil, Mallannur (P.O.)',
+    directionsUrl: VENUE.receptionDirectionsUrl,
   },
   {
     id: 'muhurtham',
@@ -52,6 +73,7 @@ export const EVENTS: WeddingEvent[] = [
     description:
       'The auspicious wedding muhurtham of Sarang P. and Harishma Das M. on Wednesday, December 30, 2026, seeking your blessings and gracious presence.',
     location: 'City Auditorium, Kuthuparamba',
+    directionsUrl: VENUE.directionsUrl,
     featured: true,
   },
   {
@@ -66,16 +88,3 @@ export const EVENTS: WeddingEvent[] = [
     location: 'Ph: 8075922981 · Mallannur & Kuthuparamba',
   },
 ]
-
-export const VENUE = {
-  name: 'City Auditorium, Kuthuparamba',
-  landmark: 'Near Sub Treasury, Kuthuparamba',
-  pin: '670643',
-  phone: '8075922981',
-  receptionNote:
-    'Marriage reception on December 29 from 3:00 PM at Groom’s residence ‘Madhurima’, Kunderipoyil, Mallannur (P.O.).',
-  mapEmbedUrl:
-    'https://www.google.com/maps?q=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643&z=16&t=m&output=embed',
-  directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=City+Auditorium+Kuthuparamba+near+Sub+Treasury+Kerala+670643',
-} as const

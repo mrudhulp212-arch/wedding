@@ -10,7 +10,7 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className={`relative flex min-h-[650px] h-[calc(100svh-104px)] flex-col justify-between overflow-hidden text-white sm:h-[calc(100svh-108px)] sm:min-h-[680px] ${
+      className={`relative flex min-h-[580px] h-[calc(100svh-100px)] flex-col justify-between overflow-hidden text-white sm:h-[calc(100svh-108px)] sm:min-h-[680px] ${
         has3D ? 'bg-transparent' : 'bg-[#17271f]'
       }`}
     >
@@ -56,21 +56,21 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
       </div>
 
       {/* Main Hero Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-[8%] py-6 sm:px-[7%]">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 py-4 sm:px-[7%] sm:py-6">
         <div className="max-w-[520px]">
           <span className="flex items-center gap-3 text-[8px] font-semibold tracking-[0.2em] text-[#e4d8c9] uppercase sm:text-[9px]">
             <span className="h-px w-7 bg-[#d2b488]" />
             Together with our families
           </span>
 
-          <h1 className="mt-5 font-serif text-[clamp(52px,13vw,104px)] font-normal leading-[1.01] tracking-[-0.045em] drop-shadow-[0_4px_30px_rgba(0,0,0,0.22)]">
+          <h1 className="mt-4 font-serif text-[clamp(44px,12.5vw,104px)] font-normal leading-[1.01] tracking-[-0.045em] drop-shadow-[0_4px_30px_rgba(0,0,0,0.22)] sm:mt-5">
             {COUPLE.groomShort}{' '}
             <span className="text-[0.65em] italic text-[#d7b67d]">&amp;</span>
             <br />
             <em className="not-italic text-[#ead8bc] sm:italic">{COUPLE.brideShort}</em>
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] tracking-[0.14em] text-[#ead8bc] uppercase sm:text-[10px] sm:tracking-[0.18em]">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[9px] tracking-[0.12em] text-[#ead8bc] uppercase sm:mt-5 sm:gap-x-3 sm:text-[10px] sm:tracking-[0.18em]">
             <span>30 December 2026</span>
             <span aria-hidden="true">·</span>
             <span>11:00 – 11:45 AM</span>
@@ -78,14 +78,14 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
             <span>Kuthuparamba</span>
           </div>
 
-          <p className="mt-5 max-w-[380px] text-[13px] leading-[1.85] text-white/85 sm:text-sm">
+          <p className="mt-4 max-w-[380px] text-[13px] leading-[1.8] text-white/85 sm:mt-5 sm:text-sm sm:leading-[1.85]">
             Soliciting your blessing and gracious presence with family on the occasion of our
             wedding.
           </p>
 
           <a
             href="#the-day"
-            className="mt-7 inline-flex min-h-[46px] items-center gap-6 rounded-full border border-white/65 bg-[#f6f1e7] px-6 text-[11px] font-medium text-[#343b31] shadow-[0_5px_24px_rgba(0,0,0,0.16)] transition hover:-translate-y-0.5 hover:bg-[#fffaf0]"
+            className="mt-6 inline-flex min-h-[44px] items-center gap-5 rounded-full border border-white/65 bg-[#f6f1e7] px-5 text-[11px] font-medium text-[#343b31] shadow-[0_5px_24px_rgba(0,0,0,0.16)] transition hover:-translate-y-0.5 hover:bg-[#fffaf0] sm:mt-7 sm:min-h-[46px] sm:gap-6 sm:px-6"
           >
             Explore the celebration
             <span className="text-[#9c7959]">
@@ -96,7 +96,7 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
       </div>
 
       {/* Bottom Caption & Scroll Hint */}
-      <div className="relative z-10 flex items-center justify-between px-[8%] pb-6 text-[8px] tracking-[0.12em] text-white/80 uppercase sm:px-[7%] sm:pb-7 sm:text-[9px]">
+      <div className="relative z-10 flex items-center justify-between px-5 pb-5 text-[8px] tracking-[0.12em] text-white/80 uppercase sm:px-[7%] sm:pb-7 sm:text-[9px]">
         <div className="flex items-center gap-3 sm:gap-4">
           <span>City Auditorium</span>
           <span className="text-[#c9a77c]" aria-hidden="true">
