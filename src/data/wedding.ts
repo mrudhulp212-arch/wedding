@@ -76,15 +76,4 @@ export const EVENTS: WeddingEvent[] = [
     directionsUrl: VENUE.directionsUrl,
     featured: true,
   },
-  {
-    id: 'venue',
-    badgeDate: 'KUTHUPARAMBA',
-    time: '670643',
-    period: 'KERALA',
-    title: 'Hospitality & Directions',
-    subtitle: 'Near Sub Treasury',
-    description:
-      'Hosted at City Auditorium near Sub Treasury in Kuthuparamba. For travel assistance or enquiries, reach the groom’s residence on Ph: 8075922981.',
-    location: 'Ph: 8075922981 · Mallannur & Kuthuparamba',
-  },
 ]
