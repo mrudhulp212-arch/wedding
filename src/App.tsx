@@ -91,6 +91,7 @@ export default function App() {
               activeEvent={activeEvent}
               reducedMotion={reducedMotion}
               isMobile={isMobile}
+              entranceActive={loaderDone}
               onReady={handleSceneReady}
             />
           </Suspense>

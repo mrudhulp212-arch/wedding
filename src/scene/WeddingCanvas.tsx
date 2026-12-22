@@ -14,6 +14,7 @@ interface WeddingCanvasProps {
   activeEvent: EventId | null
   reducedMotion: boolean
   isMobile: boolean
+  entranceActive: boolean
   onReady: () => void
 }
 
@@ -32,6 +33,7 @@ export default function WeddingCanvas({
   activeEvent,
   reducedMotion,
   isMobile,
+  entranceActive,
   onReady,
 }: WeddingCanvasProps) {
   useEffect(() => {
@@ -41,40 +43,49 @@ export default function WeddingCanvas({
   return (
     <Canvas
       dpr={[1, 2]}
-      camera={{ position: [0.25, 0.18, isMobile ? 6.5 : 5.1], fov: 40, near: 0.1, far: 45 }}
+      camera={{ position: [0.0, 0.16, isMobile ? 7.0 : 5.45], fov: 40, near: 0.1, far: 45 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       frameloop={reducedMotion ? 'demand' : 'always'}
       style={{ pointerEvents: 'none' }}
     >
       <SceneReadyNotifier onReady={onReady} />
 
-      <ambientLight intensity={0.45} color="#f8f2e4" />
-      <directionalLight position={[4, 5, 5]} intensity={1.85} color="#fff4dc" />
-      <directionalLight position={[-5, -2, 3]} intensity={0.75} color="#8ba386" />
-      <pointLight position={[0.5, 1.8, 2.5]} intensity={1.4} color="#f5d9a6" distance={10} />
+      <ambientLight intensity={0.75} color="#fff7e6" />
+      <directionalLight position={[4, 5, 5]} intensity={2.4} color="#fff4dc" />
+      <directionalLight position={[-4, 2, 4]} intensity={1.35} color="#f5e3be" />
+      <directionalLight position={[0, -4, 3]} intensity={0.85} color="#8ba386" />
+      <pointLight position={[1.2, 1.8, 3.2]} intensity={2.0} color="#ffe7b5" distance={12} />
 
-      {/* Procedural studio reflections without external network HDRI latency */}
+      {/* Procedural studio reflections so beveled gold rings catch warm highlights on all sides */}
       <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={2.4}
-          color="#fff4db"
+          intensity={3.2}
+          color="#fff7e3"
           position={[3, 4, 4]}
+          scale={[7, 5, 1]}
+          target={[0, 0, 0]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={2.2}
+          color="#f7dfb0"
+          position={[-4, 1, 3]}
           scale={[6, 4, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="ring"
-          intensity={1.2}
-          color="#d7b67d"
-          position={[-4, 2, -2]}
+          intensity={1.8}
+          color="#ead3a7"
+          position={[-3, 3, -3]}
           scale={5}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={0.9}
-          color="#687a64"
+          intensity={1.2}
+          color="#9cb398"
           position={[0, -4, 2]}
           scale={[8, 4, 1]}
           target={[0, 0, 0]}
@@ -87,6 +98,7 @@ export default function WeddingCanvas({
         activeEvent={activeEvent}
         reducedMotion={reducedMotion}
         isMobile={isMobile}
+        entranceActive={entranceActive}
       />
 
       {!reducedMotion && (
