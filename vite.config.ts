@@ -7,10 +7,24 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
-          'post-vendor': ['@react-three/postprocessing', 'postprocessing'],
-          'motion-vendor': ['gsap', 'lenis'],
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/three') ||
+            id.includes('node_modules/@react-three/fiber') ||
+            id.includes('node_modules/@react-three/drei')
+          ) {
+            return 'three-vendor'
+          }
+          if (
+            id.includes('node_modules/@react-three/postprocessing') ||
+            id.includes('node_modules/postprocessing')
+          ) {
+            return 'post-vendor'
+          }
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
+            return 'motion-vendor'
+          }
+          return undefined
         },
       },
     },

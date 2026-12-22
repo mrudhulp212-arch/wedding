@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useProgress } from '@react-three/drei'
+import * as THREE from 'three'
 
 interface LoadingScreenProps {
   sceneReady: boolean
@@ -12,12 +12,35 @@ export default function LoadingScreen({
   reducedMotion,
   onFinished,
 }: LoadingScreenProps) {
-  const { progress: threeProgress, active } = useProgress()
-  const [displayProgress, setDisplayProgress] = useState(12)
+  const [managerProgress, setManagerProgress] = useState(18)
+  const [displayProgress, setDisplayProgress] = useState(18)
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
-    const target = sceneReady && !active ? 100 : Math.max(18, Math.round(threeProgress))
+    const manager = THREE.DefaultLoadingManager
+    const prevProgress = manager.onProgress
+    const prevLoad = manager.onLoad
+
+    manager.onProgress = (_url, loaded, total) => {
+      if (total > 0) {
+        setManagerProgress(Math.round((loaded / total) * 100))
+      }
+      prevProgress?.(_url, loaded, total)
+    }
+
+    manager.onLoad = () => {
+      setManagerProgress(100)
+      prevLoad?.()
+    }
+
+    return () => {
+      manager.onProgress = prevProgress
+      manager.onLoad = prevLoad
+    }
+  }, [])
+
+  useEffect(() => {
+    const target = sceneReady ? 100 : Math.max(24, managerProgress)
     const timer = window.setInterval(() => {
       setDisplayProgress((prev) => {
         if (prev >= target) {
@@ -28,12 +51,12 @@ export default function LoadingScreen({
       })
     }, 35)
     return () => window.clearInterval(timer)
-  }, [sceneReady, active, threeProgress])
+  }, [sceneReady, managerProgress])
 
   useEffect(() => {
     if (displayProgress < 100 || !sceneReady) return
-    const fadeDelay = reducedMotion ? 120 : 420
-    const finishDelay = reducedMotion ? 220 : 950
+    const fadeDelay = reducedMotion ? 120 : 380
+    const finishDelay = reducedMotion ? 220 : 880
     const t1 = window.setTimeout(() => setFading(true), fadeDelay)
     const t2 = window.setTimeout(() => onFinished(), finishDelay)
     return () => {

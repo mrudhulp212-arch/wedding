@@ -32,7 +32,7 @@ function downloadCalendarInvite(): void {
 export default function VenueFooterSection() {
   return (
     <>
-      <section id="travel" className="bg-[#f8f6f1]/92 pt-4 pb-16 backdrop-blur-[2px] sm:pb-24">
+      <section id="travel" className="bg-[#f8f6f1]/82 pt-4 pb-16 backdrop-blur-[2px] sm:pb-24">
         <div
           data-reveal
           className="mx-auto grid w-[90%] max-w-[1120px] overflow-hidden rounded-xl border border-[#deded3] bg-[#eeece4] lg:grid-cols-[1.15fr_1fr]"
@@ -94,7 +94,7 @@ export default function VenueFooterSection() {
 
       <section
         id="rsvp"
-        className="relative flex items-center justify-center overflow-hidden border-t border-[#d9d7cd] bg-[#f8f6f1]/94 px-[7%] py-20 text-center backdrop-blur-[2px] sm:py-24"
+        className="relative flex items-center justify-center overflow-hidden border-t border-[#d9d7cd] bg-[#f8f6f1]/84 px-[7%] py-20 text-center backdrop-blur-[2px] sm:py-24"
       >
         <div
           aria-hidden="true"

@@ -10,25 +10,38 @@ export default function HeroSection({ has3D }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[650px] h-[calc(100svh-104px)] flex-col justify-between overflow-hidden bg-[#17271f] text-white sm:h-[calc(100svh-108px)] sm:min-h-[680px]"
+      className={`relative flex min-h-[650px] h-[calc(100svh-104px)] flex-col justify-between overflow-hidden text-white sm:h-[calc(100svh-108px)] sm:min-h-[680px] ${
+        has3D ? 'bg-transparent' : 'bg-[#17271f]'
+      }`}
     >
-      {/* Atmospheric photographic backdrop blended cleanly behind the 3D WebGL stage */}
-      <div
-        role="img"
-        aria-label="Sarang and Harishma wedding celebration"
-        className={`pointer-events-none absolute inset-0 bg-cover bg-[58%_center] sm:bg-[center_45%] ${
-          has3D ? 'opacity-30 mix-blend-luminosity' : 'opacity-65'
-        }`}
-        style={{ backgroundImage: "url('/wedding-hero.jpg')" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(16,29,22,0.82) 0%, rgba(16,29,22,0.45) 55%, rgba(16,29,22,0.18) 100%), linear-gradient(0deg, rgba(16,29,22,0.68), transparent 55%)',
-        }}
-      />
+      {/* Static fallback photo when WebGL is unavailable; subtle left text scrim when 3D is active */}
+      {!has3D ? (
+        <>
+          <div
+            role="img"
+            aria-label="Sarang and Harishma wedding celebration"
+            className="pointer-events-none absolute inset-0 bg-cover bg-[58%_center] opacity-65 sm:bg-[center_45%]"
+            style={{ backgroundImage: "url('/wedding-hero.jpg')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(16,29,22,0.82) 0%, rgba(16,29,22,0.45) 55%, rgba(16,29,22,0.18) 100%), linear-gradient(0deg, rgba(16,29,22,0.68), transparent 55%)',
+            }}
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(16,29,22,0.55) 0%, rgba(16,29,22,0.18) 48%, transparent 80%)',
+          }}
+        />
+      )}
 
       {/* Top Countdown Pill */}
       <div className="relative z-10 flex justify-center pt-5 sm:pt-8">

@@ -18,7 +18,7 @@
     "postprocessing": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "three": "latest",
+    "three": "^0.187.0",
     "vite": "latest"
   },
   "devDependencies": {

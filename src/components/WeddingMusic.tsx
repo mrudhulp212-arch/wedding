@@ -143,7 +143,7 @@ export default function WeddingMusic() {
       } else {
         await audio.context.resume()
         audio.schedule()
-        setPlaying(audio.context.state === 'running')
+        setPlaying((audio.context.state as string) === 'running')
       }
     } catch {
       setPlaying(false)

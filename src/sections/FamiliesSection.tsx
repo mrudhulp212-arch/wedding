@@ -4,7 +4,7 @@ export default function FamiliesSection() {
   return (
     <section
       id="our-story"
-      className="relative overflow-hidden bg-[#f8f6f1]/90 py-20 backdrop-blur-[2px] sm:py-28"
+      className="relative overflow-hidden bg-[#f8f6f1]/78 py-20 backdrop-blur-[2px] sm:py-28"
     >
       <div className="mx-auto max-w-[1120px] px-[7%]">
         <div

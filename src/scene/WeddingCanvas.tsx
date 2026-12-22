@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { Environment, Lightformer, Sparkles } from '@react-three/drei'
+import { Environment, Lightformer } from '@react-three/drei'
 import CameraRig from './CameraRig'
+import GoldSparkles from './GoldSparkles'
 import SacredRingsSculpture from './SacredRingsSculpture'
 import PostProcessingEffects from './PostProcessingEffects'
 import { ensureDracoConfigured } from './gltfConfig'
@@ -89,14 +90,7 @@ export default function WeddingCanvas({
       />
 
       {!reducedMotion && (
-        <Sparkles
-          count={isMobile ? 24 : 58}
-          scale={[9, 6, 5]}
-          size={isMobile ? 1.6 : 2.1}
-          speed={0.25}
-          opacity={0.55}
-          color="#ead3a7"
-        />
+        <GoldSparkles count={isMobile ? 28 : 64} reducedMotion={reducedMotion} />
       )}
 
       <CameraRig

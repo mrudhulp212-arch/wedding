@@ -58,6 +58,26 @@ export default function App() {
 
       <WeddingMusic />
 
+      {/* Hero dark forest & photographic backdrop placed behind the 3D WebGL stage */}
+      {webglSupported && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[105svh] overflow-hidden bg-[#17271f]"
+        >
+          <div
+            className="absolute inset-0 bg-cover bg-[58%_center] opacity-35 mix-blend-luminosity sm:bg-[center_45%]"
+            style={{ backgroundImage: "url('/wedding-hero.jpg')" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(16,29,22,0.84) 0%, rgba(16,29,22,0.45) 55%, rgba(16,29,22,0.22) 100%), linear-gradient(0deg, rgba(16,29,22,0.72), transparent 55%)',
+            }}
+          />
+        </div>
+      )}
+
       {/* Fixed 3D WebGL backdrop driving scroll-synchronized camera motion */}
       {webglSupported && (
         <div

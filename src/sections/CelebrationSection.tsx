@@ -14,7 +14,7 @@ export default function CelebrationSection({
   return (
     <section
       aria-labelledby="celebration-heading"
-      className="relative bg-[#f8f6f1]/88 py-20 backdrop-blur-[2px] sm:py-28"
+      className="relative bg-[#f8f6f1]/78 py-20 backdrop-blur-[2px] sm:py-28"
     >
       <span id="the-day" className="absolute -top-6 left-0 h-px w-px" aria-hidden="true" />
 
