@@ -14,11 +14,7 @@ function getTimeRemaining(): CountdownState {
   }
 }
 
-interface CountdownProps {
-  compact?: boolean
-}
-
-export default function Countdown({ compact = false }: CountdownProps) {
+export default function Countdown() {
   const [remaining, setRemaining] = useState<CountdownState>(getTimeRemaining)
 
   useEffect(() => {
@@ -41,19 +37,11 @@ export default function Countdown({ compact = false }: CountdownProps) {
       {units.map(([label, value], index) => (
         <div
           key={label}
-          className={`flex flex-col items-center ${
-            compact
-              ? 'w-1/4 min-w-[54px] px-1.5 sm:w-20 sm:px-3.5'
-              : 'w-1/4 px-1.5 sm:w-auto sm:min-w-[98px] sm:px-6'
-          } ${
+          className={`flex w-1/4 flex-col items-center px-1.5 sm:w-auto sm:min-w-[98px] sm:px-6 ${
             index < units.length - 1 ? 'border-r border-[#ead8bc]/25' : ''
           }`}
         >
-          <span
-            className={`font-serif tabular-nums leading-tight ${
-              compact ? 'text-2xl sm:text-[28px]' : 'text-3xl sm:text-4xl'
-            }`}
-          >
+          <span className="font-serif text-3xl leading-tight tabular-nums sm:text-4xl">
             {String(value).padStart(2, '0')}
           </span>
           <span className="mt-1.5 text-[8px] tracking-[0.14em] text-[#f8f6f1]/75 uppercase sm:text-[9px]">

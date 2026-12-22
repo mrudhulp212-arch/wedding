@@ -1,4 +1,4 @@
-export type EventId = 'reception' | 'muhurtham' | 'venue'
+export type EventId = 'reception' | 'muhurtham'
 
 export interface WeddingEvent {
   id: EventId

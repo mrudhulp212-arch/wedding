@@ -11,7 +11,6 @@ interface ShowcaseCardsProps {
 const iconMap: Record<EventId, IconName> = {
   reception: 'calendar',
   muhurtham: 'clock',
-  venue: 'pin',
 }
 
 interface TiltCardProps {

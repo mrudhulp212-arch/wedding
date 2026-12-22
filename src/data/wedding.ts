@@ -38,8 +38,6 @@ export const VENUE = {
   receptionName: 'Groom’s Residence ‘Madhurima’',
   receptionAddress: 'Kunderipoyil, Mallannur (P.O.)',
   receptionTime: 'Tuesday, December 29, 2026 · From 3:00 PM onwards',
-  receptionNote:
-    'Marriage reception on December 29 from 3:00 PM at Groom’s residence ‘Madhurima’, Kunderipoyil, Mallannur (P.O.).',
   receptionMapEmbedUrl:
     'https://www.google.com/maps?q=11.8783936,75.6352164&z=17&t=m&output=embed',
   receptionDirectionsUrl:

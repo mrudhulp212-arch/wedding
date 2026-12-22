@@ -189,75 +189,27 @@ export default function VenueFooterSection() {
             <em className="italic text-[#7e896f]">our happiness.</em>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[400px] text-sm leading-[1.9] text-[#77796e]">
-            Mr. Sukumaran Mammali &amp; Mrs. Sheeja solicit your blessing and gracious presence with
-            family on the occasion of the wedding of their son.
+          <p className="mx-auto mt-5 max-w-[420px] text-sm leading-[1.9] text-[#77796e]">
+            Your presence and blessings will make our celebration truly memorable. Save the date
+            to celebrate with us and our families.
           </p>
 
           <p className="mt-4 font-serif text-[27px] text-[#485847]">
             {COUPLE.groomFull} &amp; {COUPLE.brideFull}
           </p>
 
-          <p className="mt-3 text-[13px] leading-[1.9] text-[#4f544c]">
-            Wednesday, December 30, 2026 · Muhurtham: 11:00 AM – 11:45 AM
-            <br />
-            {VENUE.name}
-            <br />
-            Reception: Tuesday, December 29, 2026 from 3:00 PM at ‘Madhurima’
-          </p>
-
-          <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <div className="mt-7 flex justify-center">
             <button
               type="button"
               onClick={downloadCalendarInvite}
-              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-3 rounded-full bg-[#485847] px-6 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#374536]"
+              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-3 rounded-full bg-[#485847] px-7 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#374536]"
             >
               Add to Calendar
               <span className="text-[#dac3a4]">
                 <Icon name="calendar" size={16} />
               </span>
             </button>
-
-            <a
-              href={VENUE.receptionDirectionsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group/rmap inline-flex min-h-[46px] items-center justify-between gap-2.5 rounded-full border border-[#485847]/30 bg-[#eeece4] py-1.5 pr-4 pl-1.5 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847] sm:justify-center"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#485847]/10 text-[#9c7959]">
-                  <Icon name="pin" size={14} />
-                </span>
-                <span>Reception Map</span>
-              </span>
-              <Icon
-                name="arrow-up-right"
-                size={13}
-                className="text-[#9c7959] transition-transform duration-200 group-hover/rmap:translate-x-0.5 group-hover/rmap:-translate-y-0.5"
-              />
-            </a>
-
-            <a
-              href={VENUE.directionsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group/wmap inline-flex min-h-[46px] items-center justify-between gap-2.5 rounded-full border border-[#485847]/30 bg-[#eeece4] py-1.5 pr-4 pl-1.5 text-xs font-medium text-[#30382e] transition hover:-translate-y-0.5 hover:border-[#485847] sm:justify-center"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#485847]/10 text-[#9c7959]">
-                  <Icon name="pin" size={14} />
-                </span>
-                <span>Wedding Map</span>
-              </span>
-              <Icon
-                name="arrow-up-right"
-                size={13}
-                className="text-[#9c7959] transition-transform duration-200 group-hover/wmap:translate-x-0.5 group-hover/wmap:-translate-y-0.5"
-              />
-            </a>
           </div>
-
-          <p className="mt-6 font-serif text-sm italic text-[#77796e]">{COUPLE.compliments}</p>
         </div>
 
         <div className="absolute right-[7%] bottom-7 hidden text-right text-[8px] leading-[1.9] tracking-[0.17em] text-[#aaa99e] uppercase sm:block">
